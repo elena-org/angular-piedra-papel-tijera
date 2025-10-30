@@ -1,0 +1,48 @@
+.contenedor {
+  text-align: center;
+  margin-top: 60px;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+
+  .opciones {
+    margin: 20px 0;
+
+    button {
+      margin: 0 10px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      background-color: #1976d2;
+      color: white;
+
+      &:hover {
+        background-color: #1565c0;
+      }
+    }
+  }
+
+  .resultado {
+    margin-top: 30px;
+
+    h2 {
+      font-size: 1.8rem;
+      color: #e91e63;
+    }
+
+    .reiniciar {
+      margin-top: 20px;
+      background-color: #43a047;
+      &:hover {
+        background-color: #388e3c;
+      }
+    }
+  }
+}
