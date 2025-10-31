@@ -1,17 +1,17 @@
-<div class="contenedor">
-  <h1>🪨 Piedra, Papel o Tijera ✂️</h1>
+<div class="container">
+  <h1>Piedra, Papel o Tijera <mat-icon>content_cut</mat-icon></h1>
 
-  <div class="opciones">
-    <button *ngFor="let opcion of opciones" (click)="jugar(opcion)">
-      {{ opcion }}
+  <div class="options">
+    <button *ngFor="let option of options" (click)="play(option)">
+      {{ option | translateMove }}
     </button>
   </div>
 
-  <div *ngIf="resultado" class="resultado">
-    <p>Tú elegiste: <strong>{{ eleccionUsuario }}</strong></p>
-    <p>La IA eligió: <strong>{{ eleccionIA }}</strong></p>
-    <h2>{{ resultado }}</h2>
+  <div *ngIf="result" class="result">
+    <p>Tú elegiste: <strong>{{ playerChoice | translateMove }}</strong></p>
+    <p>La IA eligió: <strong>{{ computerChoice | translateMove }}</strong></p>
+    <h2>{{ result }}</h2>
 
-    <button class="reiniciar" (click)="reiniciar()">Jugar de nuevo 🔁</button>
+    <button class="reset" (click)="reset()">Jugar de nuevo</button>
   </div>
 </div>

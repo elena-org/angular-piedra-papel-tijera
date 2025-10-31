@@ -1,4 +1,4 @@
-.contenedor {
+.container {
   text-align: center;
   margin-top: 60px;
   font-family: 'Poppins', sans-serif;
@@ -7,9 +7,13 @@
   h1 {
     font-size: 2.2rem;
     margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
   }
 
-  .opciones {
+  .options {
     margin: 20px 0;
 
     button {
@@ -29,7 +33,7 @@
     }
   }
 
-  .resultado {
+  .result {
     margin-top: 30px;
 
     h2 {
@@ -37,9 +41,10 @@
       color: #e91e63;
     }
 
-    .reiniciar {
+    .reset {
       margin-top: 20px;
       background-color: #43a047;
+
       &:hover {
         background-color: #388e3c;
       }

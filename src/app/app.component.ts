@@ -1,39 +1,50 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { TranslateMovePipe } from './pipes/translate-move.pipe';
+
+
+enum Move {
+  Rock = 'Rock',
+  Paper = 'Paper',
+  Scissors = 'Scissors'
+}
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatIconModule, TranslateMovePipe],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  opciones = ['Piedra', 'Papel', 'Tijera'];
-  eleccionUsuario: string | null = null;
-  eleccionIA: string | null = null;
-  resultado: string | null = null;
+  options: Move[] = [Move.Rock, Move.Paper, Move.Scissors];
+  playerChoice: Move | null = null;
+  computerChoice: Move | null = null;
+  result: string | null = null;
 
-  jugar(opcion: string) {
-    this.eleccionUsuario = opcion;
-    this.eleccionIA = this.opciones[Math.floor(Math.random() * 3)];
-
-    if (this.eleccionUsuario === this.eleccionIA) {
-      this.resultado = 'Empate 🤝';
-    } else if (
-      (this.eleccionUsuario === 'Piedra' && this.eleccionIA === 'Tijera') ||
-      (this.eleccionUsuario === 'Papel' && this.eleccionIA === 'Piedra') ||
-      (this.eleccionUsuario === 'Tijera' && this.eleccionIA === 'Papel')
-    ) {
-      this.resultado = '¡Ganaste! 🎉';
-    } else {
-      this.resultado = 'Perdiste 😢';
-    }
+  play(choice: Move): void {
+    this.playerChoice = choice;
+    this.computerChoice = this.options[Math.floor(Math.random() * 3)];
+    this.result = this.getResult(this.playerChoice, this.computerChoice);
   }
 
-  reiniciar() {
-    this.eleccionUsuario = null;
-    this.eleccionIA = null;
-    this.resultado = null;
+  getResult(player: Move, computer: Move): string {
+    if (player === computer) return 'Empate';
+
+    const winCombos: [Move, Move][] = [
+      [Move.Rock, Move.Scissors],
+      [Move.Paper, Move.Rock],
+      [Move.Scissors, Move.Paper]
+    ];
+
+    const playerWins = winCombos.some(([p, c]) => p === player && c === computer);
+    return playerWins ? '¡Has ganado!' : 'Has perdido';
+  }
+
+  reset(): void {
+    this.playerChoice = null;
+    this.computerChoice = null;
+    this.result = null;
   }
 }
